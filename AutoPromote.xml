@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PluginData xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="GitHubPlugin">
+  <Id>a213f6c2-7ba4-4d93-9eb1-531d8cc97ac8</Id>
+  <RepoId>Taeleus/AutoPromote</RepoId>
+  <FriendlyName>AutoPromote (Magnetar)</FriendlyName>
+  <Author>Taeleus</Author>
+  <Tooltip>Automatically promote eligible connected players to a configured Space Engineers role.</Tooltip>
+  <Description>Server-only automatic promotion for trusted test servers. Admin is the default target role, but promoting every player requires explicit opt-in. Supports allow/exclude lists, persistent settings and join-only processing. Never demotes players.</Description>
+  <SourceDirectories><Directory>ServerPlugin</Directory></SourceDirectories>
+  <Runtimes>CLR,CoreCLR</Runtimes>
+  <Platforms>Windows,Linux</Platforms>
+</PluginData>

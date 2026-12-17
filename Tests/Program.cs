@@ -1,0 +1,25 @@
+using System;
+using System.Collections.Generic;
+using AutoPromote;
+static void Check(bool value) { if (!value) throw new Exception("Policy assertion failed"); }
+Check(PromotionPolicy.TryParseIds(new[]{"123", " 456 ", "123"}, out var allow) && allow.Count == 2);
+Check(PromotionPolicy.TryParseIds(new[]{"456"}, out var exclude));
+Check(!PromotionPolicy.TryParseIds(new[]{"123","garbage"}, out _));
+Check(!PromotionPolicy.TryParseIds(new[]{"0"}, out _));
+Check(!PromotionPolicy.TryParseIds(new[]{"-1"}, out _));
+Check(!PromotionPolicy.TryParseIds(new[]{"18446744073709551616"}, out _));
+Check(PromotionPolicy.Eligible(123,false,true,false,allow,exclude));
+Check(!PromotionPolicy.Eligible(456,false,true,true,allow,exclude));
+Check(!PromotionPolicy.Eligible(789,false,true,false,allow,exclude));
+Check(PromotionPolicy.Eligible(789,false,true,true,allow,exclude));
+Check(!PromotionPolicy.Eligible(123,true,true,true,allow,exclude));
+Check(!PromotionPolicy.Eligible(0,false,true,true,allow,exclude));
+Check(!PromotionPolicy.Eligible(123,false,false,true,allow,exclude));
+Check(PromotionPolicy.ShouldPromote(0,4));
+Check(PromotionPolicy.ShouldPromote(3,4));
+Check(!PromotionPolicy.ShouldPromote(4,4));
+Check(!PromotionPolicy.ShouldPromote(5,4));
+Check(!PromotionPolicy.ShouldPromote(4,3));
+Check(!PromotionPolicy.ShouldPromote(0,5));
+Check(!PromotionPolicy.ShouldPromote(0,0));
+Console.WriteLine("PASS: 20 promotion-policy checks");
